@@ -31,4 +31,16 @@ describe("API Endpoints", () => {
             "version": "1.0.0"
         });
     })
+
+    test("GET /api/system-info returns system information", async () => {
+        const res = await request(app).get("/api/system-info");
+
+        assert.strictEqual(res.status, 200);
+        assert.strictEqual(res.body.status, "ok");
+        assert.strictEqual(typeof res.body.data.platform, "string");
+        assert.strictEqual(typeof res.body.data.hostname, "string");
+        assert.strictEqual(typeof res.body.data.arch, "string");
+        assert.strictEqual(typeof res.body.data.cores, "number");
+        assert.match(res.body.data.freeMemory, /^\d+ MB$/);
+    })
 })
