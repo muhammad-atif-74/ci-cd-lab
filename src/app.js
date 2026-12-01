@@ -16,7 +16,7 @@ app.get("/", (req, res) => {
 app.get("/health", (req, res) => {
     res.json({
         "status": "ok",
-        "uptime": process.uptime() -1
+        "uptime": process.uptime()
     })
 })
 
